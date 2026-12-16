@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: complaint-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: complaint-management
+  template:
+    metadata:
+      labels:
+        app: complaint-management
+    spec:
+      containers:
+        - name: complaint-management
+          image: ameesha2101/complaint-management-system:latest
+          ports:
+            - containerPort: 8080
